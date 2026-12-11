@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juegos H ZennardX · Catálogo</title>
+<meta name="description" content="Catálogo de juegos H gratis para Android y PC. Cada juego te lleva a zennardx.blogspot.com.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<style>
+:root{--n:#0A0A0A;--c:#121212;--r:#A4152B;--v:#6B0F1A;--b:#FF2F45;--h:#EDE7E2;--g:#a49b98}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--n);color:var(--h);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.A{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;font-weight:400}
+svg{width:1em;height:1em;flex:none}
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(164,21,43,.4)}
+.top .in{max-width:1300px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 14px}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;white-space:nowrap}
+.logo svg{width:26px;height:26px}
+.logo b{color:var(--b);font-weight:400}
+.sf{flex:1;display:flex;max-width:520px;margin-left:auto;border:1px solid rgba(237,231,226,.25);background:var(--c)}
+.sf input{flex:1;min-width:0;background:none;border:0;color:var(--h);padding:9px 12px;font-size:15px;outline:0}
+.sf button{border:0;background:var(--r);color:#fff;padding:0 14px;font-size:18px;display:flex;align-items:center;cursor:pointer}
+.links{display:flex;gap:6px}
+.bt{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;font-size:13px;color:var(--h);background:var(--v);border:1px solid var(--r);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 100%,0 100%);cursor:pointer;white-space:nowrap;font-family:Anton,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.bt:hover{background:var(--r)}
+@media(max-width:700px){.links{display:none}.logo span{display:none}}
+main{max-width:1300px;margin:auto;padding:14px}
+/* hero */
+.hero{position:relative;height:clamp(240px,46vw,460px);overflow:hidden;background:var(--c);border:1px solid rgba(164,21,43,.4);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.hero .ly{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.hero .ly.on{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.94),rgba(10,10,10,.45) 55%,transparent),linear-gradient(0deg,rgba(10,10,10,.9),transparent 45%)}
+.hero .tx{position:absolute;z-index:2;left:clamp(14px,4vw,40px);bottom:clamp(30px,6vw,56px);max-width:min(560px,86%)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;font-size:11px;background:rgba(107,15,26,.8);border:1px solid var(--r);clip-path:polygon(0 0,calc(100% - 7px) 0,100% 100%,0 100%);font-family:Anton,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.hero h2{font-size:clamp(24px,5vw,44px);line-height:1.08;margin-bottom:8px}
+.hero p{color:#cfc7c3;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
+.dots{position:absolute;z-index:3;right:14px;bottom:12px;display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(237,231,226,.3);cursor:pointer}
+.dots i.on{background:var(--b)}
+.pr{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:3;background:rgba(237,231,226,.12)}
+.pr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--b))}
+/* secciones */
+.sec{margin:26px 0 0}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sh svg{width:24px;height:24px}
+.sh h2{font-size:22px;line-height:1.1}
+.sh .ln{flex:1;height:2px;min-width:20px;background:linear-gradient(90deg,var(--v),transparent)}
+.sh .bt{padding:6px 12px 6px 10px;font-size:12px}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.row .cd{flex:0 0 150px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cd{display:block;background:var(--c);border:1px solid rgba(164,21,43,.28);overflow:hidden;transition:transform .2s,border-color .2s;position:relative}
+.cd:hover,.cd:focus-visible{transform:translateY(-3px);border-color:var(--b)}
+.cd img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;background:#1a1a1a}
+.cd .t{padding:8px 9px 3px;font-size:13px;line-height:1.3;max-height:3.5em;overflow:hidden}
+.cd .p{padding:0 9px 9px;font-size:11px;color:var(--g)}
+.cd .bd{position:absolute;left:0;top:8px;padding:2px 8px;font-size:10px;background:var(--v);font-family:Anton,sans-serif;letter-spacing:.07em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+/* filtros */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.fc{padding:6px 12px;font-size:13px;background:var(--c);color:var(--h);border:1px solid rgba(237,231,226,.2);cursor:pointer;font-family:Anton,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.fc.on{background:var(--v);border-color:var(--b)}
+.gen{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.gen button{flex:none;padding:5px 11px;font-size:12px;color:var(--g);background:none;border:1px solid rgba(237,231,226,.15);border-radius:99px;cursor:pointer;white-space:nowrap}
+.gen button.on,.gen button:hover{color:var(--h);border-color:var(--r);background:rgba(107,15,26,.5)}
+select{padding:6px;background:var(--c);color:var(--h);border:1px solid rgba(237,231,226,.2)}
+.rh{padding:18px;margin:6px 0 14px;background:linear-gradient(120deg,#121212,#1a0a0d);border:1px solid rgba(164,21,43,.4)}
+.rh h1{font-size:clamp(24px,5vw,38px);line-height:1.1}
+.rh h1 b{color:var(--b);font-weight:400}
+.rh span{display:inline-block;margin-top:8px;padding:3px 10px;background:var(--v);border:1px solid var(--r);font-size:13px}
+.more{display:block;margin:20px auto;padding:10px 22px}
+.vacio{padding:30px;text-align:center;color:var(--g);border:1px dashed rgba(237,231,226,.2)}
+.sk{height:200px;background:linear-gradient(90deg,#121212,#1b1b1b,#121212);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+footer{max-width:1300px;margin:40px auto 20px;padding:18px 14px;border-top:1px solid rgba(164,21,43,.3);color:var(--g);font-size:13px;text-align:center}
+footer a{color:var(--h);text-decoration:underline}
+.hid{display:none!important}
+@media(prefers-reduced-motion:reduce){.hero .ly{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo A" href="./" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#A4152B" stroke-width="2.5" stroke-dasharray="46 7 12 5"/><path d="M8 8l8 8M16 8l-8 8" stroke="#EDE7E2" stroke-width="2" stroke-linecap="round"/></svg><span>Juegos H <b>Zennardx</b></span></a>
+  <form class="sf" id="sf" role="search"><input id="q" type="search" placeholder="Buscar juego, género…" autocomplete="off" aria-label="Buscar"><button aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+  <nav class="links"><a class="bt" href="https://zennardx.blogspot.com/" rel="noopener">Ir al blog</a></nav>
+</div></header>
+
+<main>
+ <!-- INICIO -->
+ <div id="home">
+  <section class="hero" id="hero" aria-label="Destacados"><div class="sk" style="height:100%"></div></section>
+  <div id="secs"></div>
+ </div>
+ <!-- RESULTADOS -->
+ <div id="res" class="hid">
+  <div class="rh"><div class="A" style="font-size:12px;letter-spacing:.18em;color:var(--b);margin-bottom:6px" id="rk"></div><h1 class="A" id="rt"></h1><span class="A" id="rc"></span></div>
+  <div class="bar" id="pf"></div>
+  <nav class="gen" id="gen" aria-label="Géneros"></nav>
+  <div class="grid" id="rg"></div>
+  <div class="vacio hid" id="rv">No hay juegos con ese filtro.</div>
+  <button class="bt more hid" id="rm" type="button">Ver más juegos</button>
+ </div>
+</main>
+<footer>Todos los juegos son gratis y cada uno te lleva a su entrada en <a href="https://zennardx.blogspot.com/" rel="noopener">zennardx.blogspot.com</a>.</footer>
+
+<script>
+(function(){
+  var BLOG = 'https://zennardx.blogspot.com';
+  var SECS = [ ['Lo más actual', null, 14], ['Simulador', 'Simulador', 14], ['Completados', 'Completo', 14], ['PC', 'PC', 14], ['Android', 'Android', 14] ];
+  var ALL = [], loaded = false, $ = function(id){ return document.getElementById(id); };
+  var MARK = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#A4152B" stroke-width="2.5" stroke-dasharray="46 7 12 5"/><path d="M8 8l8 8M16 8l-8 8" stroke="#EDE7E2" stroke-width="2" stroke-linecap="round"/></svg>';
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
+  function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+  /* JSONP: funciona en GitHub Pages sin problemas de CORS */
+  var jn = 0;
+  function jsonp(url){
+    return new Promise(function(ok, no){
+      var cb = '_zx' + (++jn) + '_' + Date.now(), s = document.createElement('script');
+      var t = setTimeout(function(){ cleanup(); no(new Error('timeout')); }, 15000);
+      function cleanup(){ clearTimeout(t); delete window[cb]; s.remove(); }
+      window[cb] = function(d){ cleanup(); ok(d); };
+      s.onerror = function(){ cleanup(); no(new Error('error')); };
+      s.src = BLOG + url + (url.indexOf('?') > -1 ? '&' : '?') + 'alt=json-in-script&callback=' + cb;
+      document.head.appendChild(s);
+    });
+  }
+  function img(u, sz){ if (!u) return ''; return u.replace(/\/s\d+(-c)?\//, '/' + sz + '/').replace(/=s\d+(-c)?$/, '=' + sz); }
+  function mapEntry(e){
+    var u = ''; (e.link || []).forEach(function(l){ if (l.rel === 'alternate') u = l.href; });
+    var cats = (e.category || []).map(function(c){ return c.term; });
+    return { t: e.title.$t, u: u, i: e.media$thumbnail ? e.media$thumbnail.url : '', c: cats, k: norm(e.title.$t + ' ' + cats.join(' ')),
+             a: cats.some(function(x){ return /android/i.test(x); }), p: cats.some(function(x){ return /^pc$/i.test(x); }), j: cats.some(function(x){ return /joiplay/i.test(x); }) };
+  }
+  /* trae TODAS las entradas, 150 por vuelta */
+  function loadAll(){
+    var out = [];
+    function page(start){
+      return jsonp('/feeds/posts/summary?max-results=150&start-index=' + start).then(function(d){
+        var es = (d.feed && d.feed.entry) || []; es.forEach(function(e){ out.push(mapEntry(e)); });
+        if (es.length === 150 && out.length < 1500) return page(start + 150);
+      });
+    }
+    return page(1).then(function(){ ALL = out; loaded = true; });
+  }
+  function card(g, badge){
+    return '<a class="cd" href="' + esc(g.u) + '" rel="noopener"><img loading="lazy" decoding="async" alt="" src="' + esc(img(g.i, 'w300-h420-c')) + '">'
+      + (badge ? '<span class="bd">' + esc(badge) + '</span>' : '')
+      + '<div class="t">' + esc(g.t) + '</div><div class="p">' + [g.a ? 'Android' : '', g.p ? 'PC' : '', g.j ? 'Joiplay' : ''].filter(Boolean).join(' · ') + '</div></a>';
+  }
+  function has(g, l){ return g.c.some(function(x){ return norm(x) === norm(l); }); }
+
+  /* ---------- HERO con capturas ---------- */
+  function field(h, k){ var m = h.match(new RegExp(k + '\\s*[:=]\\s*["\']([^"\']+)["\']', 'i')); return m ? m[1] : ''; }
+  function hero(){
+    jsonp('/feeds/posts/default?max-results=8').then(function(d){
+      var es = ((d.feed && d.feed.entry) || []).map(function(e){
+        var g = mapEntry(e), h = e.content ? e.content.$t : '', sh = [], m = h.match(/const\s+screenshots\s*=\s*\[([\s\S]*?)\]/);
+        if (m) (m[1].match(/(["'])https?:\/\/.*?\1/g) || []).forEach(function(s){ sh.push(s.slice(1, -1)); });
+        var doc = new DOMParser().parseFromString(h, 'text/html'), p = doc.querySelector('.synopsis p');
+        g.sh = sh.slice(0, 6); g.cover = img(g.i, 'w1200-h630'); g.pl = field(h, 'platform'); g.pe = field(h, 'peso'); g.x = p ? p.textContent.trim() : '';
+        return g;
+      });
+      if (!es.length) { $('hero').classList.add('hid'); return; }
+      var H = $('hero'), cur = 0, si = 0, t1, t2;
+      H.innerHTML = '<div id="hl"></div><div class="tx"><div class="chips" id="hc"></div><h2 class="A" id="ht"></h2><p id="hp"></p><a class="bt" id="hb" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-14 9z"/></svg>Ver juego</a></div><div class="dots" id="hd"></div><div class="pr"><i id="hr"></i></div>';
+      $('hd').innerHTML = es.map(function(_, i){ return '<i data-i="' + i + '"></i>'; }).join('');
+      function layer(src){
+        var im = new Image(); im.className = 'ly'; im.alt = ''; im.onload = function(){
+          $('hl').appendChild(im); requestAnimationFrame(function(){ requestAnimationFrame(function(){ im.classList.add('on');
+            var all = $('hl').querySelectorAll('.ly'); for (var k = 0; k < all.length - 1; k++) (function(o){ setTimeout(function(){ o.remove(); }, 1000); })(all[k]); }); });
+        };
+        im.src = src;
+      }
+      function go(i){
+        cur = (i + es.length) % es.length; si = 0; var g = es[cur];
+        $('ht').textContent = g.t; $('hp').textContent = g.x; $('hb').href = g.u;
+        $('hc').innerHTML = [g.pl, g.pe].filter(Boolean).map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join('');
+        [].forEach.call($('hd').children, function(d, k){ d.classList.toggle('on', k === cur); });
+        layer(g.sh[0] || g.cover);
+        clearInterval(t2);
+        if (g.sh.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) t2 = setInterval(function(){ if (!document.hidden) { si = (si + 1) % g.sh.length; layer(g.sh[si]); } }, 3500);
+        var r = $('hr'); r.style.transition = 'none'; r.style.width = '0'; void r.offsetWidth; r.style.transition = 'width 7s linear'; r.style.width = '100%';
+        clearTimeout(t1); t1 = setTimeout(function(){ go(cur + 1); }, 7000);
+      }
+      $('hd').onclick = function(e){ var i = e.target.getAttribute('data-i'); if (i != null) go(+i); };
+      go(0);
+    }).catch(function(){ $('hero').classList.add('hid'); });
+  }
+
+  /* ---------- INICIO: secciones ---------- */
+  function renderHome(){
+    var h = '';
+    SECS.forEach(function(s, n){
+      var list = s[1] ? ALL.filter(function(g){ return has(g, s[1]); }) : ALL;
+      if (!list.length) return;
+      var show = list.slice(0, s[2]);
+      h += '<section class="sec"><div class="sh">' + MARK + '<h2 class="A">' + esc(s[0]) + '</h2><span class="ln"></span><button class="bt" data-v="' + n + '" type="button">Ver todo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="row">'
+        + show.map(function(g){ return card(g); }).join('') + '</div></section>';
+    });
+    /* sorpresa */
+    h += '<section class="sec"><div class="sh">' + MARK + '<h2 class="A">¿No sabes qué jugar?</h2><span class="ln"></span><button class="bt" id="sur" type="button">Sorpréndeme</button></div></section>';
+    $('secs').innerHTML = h;
+  }
+
+  /* ---------- RESULTADOS / CATEGORÍAS ---------- */
+  var V = { q: '', cat: '', plat: '', ord: 'r', n: 40 };
+  function parseHash(){
+    var p = new URLSearchParams(location.hash.slice(1));
+    V.q = p.get('q') || ''; V.cat = p.get('cat') || ''; V.plat = ''; V.ord = 'r'; V.n = 40;
+  }
+  function setHash(o){ var p = new URLSearchParams(); if (o.q) p.set('q', o.q); if (o.cat) p.set('cat', o.cat); location.hash = p.toString(); }
+  function renderRes(){
+    var words = norm(V.q).split(/\s+/).filter(Boolean);
+    var base = ALL.filter(function(g){
+      if (V.cat && !has(g, V.cat) && !(V.cat === '*')) return false;
+      return words.every(function(w){ return g.k.indexOf(w) > -1; });
+    });
+    var list = base.filter(function(g){ return !V.plat || (V.plat === 'a' ? g.a : V.plat === 'p' ? g.p : g.j); });
+    if (V.ord === 'a') list = list.slice().sort(function(a, b){ return a.t.localeCompare(b.t); });
+    if (V.ord === 'z') list = list.slice().sort(function(a, b){ return b.t.localeCompare(a.t); });
+    $('rk').textContent = V.q ? 'Resultados de búsqueda' : V.cat && V.cat !== '*' ? 'Categoría' : 'Catálogo';
+    $('rt').innerHTML = V.q ? 'Resultados para <b>' + esc(V.q) + '</b>' : esc(V.cat && V.cat !== '*' ? V.cat : 'Todo el catálogo');
+    $('rc').textContent = base.length + (base.length === 1 ? ' juego' : ' juegos');
+    var pl = [['', 'Todos'], ['a', 'Android'], ['p', 'PC'], ['j', 'Joiplay']].filter(function(x){ return !x[0] || base.some(function(g){ return x[0] === 'a' ? g.a : x[0] === 'p' ? g.p : g.j; }); });
+    $('pf').innerHTML = pl.map(function(x){ return '<button class="fc' + (V.plat === x[0] ? ' on' : '') + '" data-p="' + x[0] + '" type="button">' + x[1] + '</button>'; }).join('')
+      + '<span style="flex:1"></span><select id="ord" aria-label="Ordenar"><option value="r">Más recientes</option><option value="a">A – Z</option><option value="z">Z – A</option></select><button class="fc" id="sur2" type="button">Sorpréndeme</button>';
+    $('ord').value = V.ord;
+    $('rg').innerHTML = list.slice(0, V.n).map(function(g){ return card(g); }).join('');
+    $('rv').classList.toggle('hid', list.length > 0);
+    $('rm').classList.toggle('hid', list.length <= V.n);
+    var skip = /^(android|pc|joiplay|completo|simulador)$/i, seen = {};
+    ALL.forEach(function(g){ g.c.forEach(function(c){ if (!skip.test(c)) seen[c] = (seen[c] || 0) + 1; }); });
+    var cats = Object.keys(seen).sort(function(a, b){ return seen[b] - seen[a]; }).slice(0, 30);
+    $('gen').innerHTML = cats.map(function(c){ return '<button type="button" data-g="' + esc(c) + '"' + (c === V.cat ? ' class="on"' : '') + '>' + esc(c) + '</button>'; }).join('');
+  }
+  function route(){
+    parseHash();
+    $('q').value = V.q;
+    var res = !!(V.q || V.cat);
+    $('home').classList.toggle('hid', res); $('res').classList.toggle('hid', !res);
+    if (res) { if (loaded) renderRes(); else $('rg').innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; scrollTo(0, 0); }
+  }
+  function surprise(){ if (!ALL.length) return; location.href = ALL[Math.floor(Math.random() * ALL.length)].u; }
+
+  /* ---------- eventos ---------- */
+  $('sf').addEventListener('submit', function(e){ e.preventDefault(); setHash({ q: $('q').value.trim() }); });
+  $('secs').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'sur') return surprise();
+    var s = SECS[+b.getAttribute('data-v')]; if (s) setHash({ cat: s[1] || '*' });
+  });
+  $('res').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'sur2') return surprise();
+    if (b.id === 'rm') { V.n += 40; return renderRes(); }
+    if (b.hasAttribute('data-p')) { V.plat = b.getAttribute('data-p'); V.n = 40; return renderRes(); }
+    if (b.hasAttribute('data-g')) { setHash({ cat: b.getAttribute('data-g') }); }
+  });
+  $('res').addEventListener('change', function(e){ if (e.target.id === 'ord') { V.ord = e.target.value; renderRes(); } });
+  addEventListener('hashchange', route);
+  document.querySelector('.logo').addEventListener('click', function(e){ if (location.hash) { e.preventDefault(); history.pushState('', '', location.pathname); route(); } });
+
+  route(); hero();
+  loadAll().then(function(){ renderHome(); route(); }).catch(function(){
+    $('secs').innerHTML = '<div class="vacio">No se pudo cargar el catálogo. <a href="' + BLOG + '" style="text-decoration:underline">Abrir el blog</a></div>';
+  });
+})();
+</script>
+</body>
+</html>
